@@ -102,6 +102,8 @@ struct Opts {
 	verbose         bool
 	version_detect  string = r'version' @[json: 'version-detect']
 	version_replace string = r'(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(-[.0-9A-Za-z-]+)?' @[json: 'version-replace']
+	product_detect  string = r'productVersion' @[json: 'product-detect']
+	product_replace string = r'(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)' @[json: 'product-replace']
 	gh_token        string @[json: 'gh-token']
 	npm_token       string @[json: 'npm-token']
 }

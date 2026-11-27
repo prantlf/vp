@@ -152,33 +152,39 @@ fn find_package_file(opts &Opts) (bool, bool, bool, bool, string) {
 	}
 }
 
-fn get_current_version(vmod_dir string) !string {
+fn get_current_version(vmod_dir string) !(string, string) {
 	vmod_file := join_path_single(vmod_dir, 'v.mod')
 	if exists(vmod_file) {
 		manifest := read_manifest(vmod_file)!
-		return manifest.version
+		return manifest.version, ''
 	}
 
 	pkg_file := join_path_single(vmod_dir, 'package.json')
 	if exists(pkg_file) {
 		pkg := read_json(pkg_file)!
-		return if ver := pkg.object()!['version'] {
-			ver.string()!
+		ver := if v := pkg.object()!['version'] {
+			v.string()!
 		} else {
 			''
 		}
+		prod := if p := pkg.object()!['productVersion'] {
+			p.string()!
+		} else {
+			''
+		}
+		return ver, prod
 	}
 
 	cargo_file := join_path_single(vmod_dir, 'Cargo.toml')
 	if exists(cargo_file) {
 		cargo := parse_file(cargo_file)!
-		return cargo.value('package.version').string()
+		return cargo.value('package.version').string(), cargo.value('package.product-version').string()
 	}
 
 	gomod_file := join_path_single(vmod_dir, 'go.mod')
 	if exists(gomod_file) {
 		// TODO: Find the version of a go module.
-		return ''
+		return '', ''
 	}
 
 	return error('neither v.mod nor package.json nor Cargo.toml nor go.mod was found')

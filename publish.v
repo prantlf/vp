@@ -15,24 +15,25 @@ import prantlf.osutil { ExecuteOpts, execute, execute_opt }
 import prantlf.strutil { last_line_not_empty, until_one_but_last_line_not_empty }
 
 fn publish(commit bool, tag bool, opts &Opts) ! {
-	ver, log := if opts.release {
+	ver, prod, log := if opts.release {
 		get_last_version(opts)!
 	} else {
 		_, _, _, _, vmod_dir := find_package_file(opts)
 		if vmod_dir == '' {
 			return error('neither v.mod nor package.json nor Carego.toml nor go.mod was found')
 		}
-		get_current_version(vmod_dir)!, ''
+		v, p := get_current_version(vmod_dir)!
+		v, p, ''
 	}
 	if ver != '' {
 		if commit {
-			do_commit(ver, commit, tag, opts)!
+			do_commit(ver, prod, commit, tag, opts)!
 		}
-		do_publish(ver, log, opts)!
+		do_publish(ver, prod, log, opts)!
 	}
 }
 
-fn get_last_version(opts &Opts) !(string, string) {
+fn get_last_version(opts &Opts) !(string, string, string) {
 	out := execute_opt('newchanges -iv -t "${opts.tag_prefix}" ${opts.nc_args}', ExecuteOpts{
 		trim_trailing_whitespace: true
 	})!
@@ -49,18 +50,23 @@ fn get_last_version(opts &Opts) !(string, string) {
 			return error(msg)
 		}
 		println(msg)
-		return '', ''
+		return '', '', ''
 	}
 	ver := if m := re_verline.exec(line, 0) {
 		m.group_text(line, 1) or { panic(err) }
 	} else {
 		return error('unexpected output of newchanges: "${line}"')
 	}
+	prod := if m := re_prodline.exec(line, 0) {
+		m.group_text(line, 1) or { '' }
+	} else {
+		''
+	}
 
-	return ver, log
+	return ver, prod, log
 }
 
-fn do_publish(ver string, log string, opts &Opts) ! {
+fn do_publish(ver string, prod string, log string, opts &Opts) ! {
 	if opts.node {
 		publish_package(ver, opts)!
 	}
@@ -135,14 +141,19 @@ fn do_publish(ver string, log string, opts &Opts) ! {
 			} else {
 				''
 			}
-			if opts.yes || confirm('release version ${ver}${suffix}${mode}')! {
+			label := if prod != '' {
+				'${prod} (${ver})'
+			} else {
+				ver
+			}
+			if opts.yes || confirm('release version ${label}${suffix}${mode}')! {
 				if !opts.dry_run {
-					post_release(repo_path, gh_token, ver, opts.tag_prefix, log, archives)!
+					post_release(repo_path, gh_token, label, opts.tag_prefix, log, archives)!
 				}
 				if !opts.yes {
 					suffix = ''
 				}
-				println('released version ${ver}${suffix}${mode}')
+				println('released version ${label}${suffix}${mode}')
 			}
 		}
 	}

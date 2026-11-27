@@ -13,18 +13,21 @@ fn test_find_package_file() {
 }
 
 fn test_get_current_version_manifest() {
-	ver := get_current_version('.')!
+	ver, prod := get_current_version('.')!
 	assert ver != ''
+	assert prod != ''
 }
 
 fn test_get_current_version_package() {
-	ver := get_current_version('test')!
+	ver, prod := get_current_version('test')!
 	assert ver == '0.0.1'
+	assert prod == ''
 }
 
 fn test_get_current_version_cargo() {
-	ver := get_current_version('scripts')!
+	ver, prod := get_current_version('scripts')!
 	assert ver == '0.1.0'
+	assert prod == ''
 }
 
 fn test_get_name_manifest() {

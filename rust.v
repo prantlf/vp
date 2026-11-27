@@ -3,7 +3,7 @@ import toml { parse_file }
 import prantlf.debug { rwd }
 import prantlf.osutil { find_file }
 
-fn set_cargo_version(ver string, pkg_dir string, opts &Opts) ! {
+fn set_cargo_version(ver string, prod string, pkg_dir string, opts &Opts) ! {
 	cargo_file := join_path_single(pkg_dir, 'Cargo.toml')
 	if !exists(cargo_file) {
 		return
@@ -19,7 +19,7 @@ fn set_cargo_version(ver string, pkg_dir string, opts &Opts) ! {
 		lck_lines = read_lines_from_file(lck_file)!
 	}
 
-	d.log('setting cargo version to "%s"', version)
+	d.log('setting cargo version to "%s"', ver)
 	for i := 0; i < cargo_lines.len; i++ {
 		if cargo_lines[i].starts_with('version = "') {
 			cargo_lines[i] = 'version = "${ver}"'
@@ -27,6 +27,15 @@ fn set_cargo_version(ver string, pkg_dir string, opts &Opts) ! {
 			break
 		}
 	}
+	if prod != '' {
+		for i := 0; i < cargo_lines.len; i++ {
+			if cargo_lines[i].starts_with('product-version = "') {
+				cargo_lines[i] = 'product-version = "${prod}"'
+				break
+			}
+		}
+	}
+
 	if lck_is {
 		cargo := parse_file(cargo_file)!
 		name := cargo.value('package.name').string()

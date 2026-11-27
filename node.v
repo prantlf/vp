@@ -4,7 +4,7 @@ import prantlf.jany { Any, any_null }
 import prantlf.json { StringifyOpts, parse, stringify_opt }
 import prantlf.osutil { execute, find_file }
 
-fn set_package_version(ver string, pkg_dir string, opts &Opts) ! {
+fn set_package_version(ver string, prod string, pkg_dir string, opts &Opts) ! {
 	pkg_file := join_path_single(pkg_dir, 'package.json')
 	if !exists(pkg_file) {
 		return
@@ -12,8 +12,14 @@ fn set_package_version(ver string, pkg_dir string, opts &Opts) ! {
 
 	pkg := read_json(pkg_file)!
 	d.log('setting package version to "%s"', ver)
+	mut updated_prod := false
 	mut root := pkg.object()!
 	root['version'] = ver
+	if prod != '' {
+		d.log('setting product version to "%s"', prod)
+		root['productVersion'] = prod
+		updated_prod = true
+	}
 
 	lck_file := join_path_single(pkg_dir, 'package-lock.json')
 	lck_is := exists(lck_file)
@@ -62,7 +68,12 @@ fn set_package_version(ver string, pkg_dir string, opts &Opts) ! {
 		if lck_is {
 			mode = ' and "${rwd(lck_file)}"${mode}'
 		}
-		println('updated version in "${rwd(pkg_file)}"${mode}')
+		and_prod := if updated_prod {
+			' and product'
+		} else {
+			''
+		}
+		println('updated version${and_prod} in "${rwd(pkg_file)}"${mode}')
 	}
 }
 
