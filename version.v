@@ -301,7 +301,7 @@ fn update_version(file string, re_vertxt &RegEx, re_vernum &RegEx, re_prodtxt &R
 		if !(updated_prod && updated_ver) {
 			if re_prodtxt.contains(line, 0)! {
 				if !updated_prod {
-					if new_line := re_prodnum.replace(line, ver, 0) {
+					if new_line := re_prodnum.replace(line, prod, 0) {
 						if d.is_enabled() {
 							d.log_str('product detected: "${line}"')
 							d.log_str('product updated:  "${new_line}"')
