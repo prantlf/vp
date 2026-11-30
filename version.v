@@ -200,10 +200,6 @@ fn do_commit(ver string, prod string, commit bool, tag bool, opts &Opts) ! {
 			}
 			out = execute('git tag -a "${tagver}" -m "${label}${tag_skip_ci}"')!
 			d.log_str(out)
-			if prod != '' {
-				out = execute('git tag -a "${prod}" -m "${label}${tag_skip_ci}"')!
-				d.log_str(out)
-			}
 
 			println('prepared version ${label} for pushing')
 		} else {
