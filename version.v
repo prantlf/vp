@@ -12,7 +12,7 @@ import prantlf.strutil { last_line_not_empty, until_last_nth_line_not_empty }
 
 const re_verline = pcre_compile(r'^version ((?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)(?:-[.0-9A-Za-z-]+)?)',
 	0)!
-const re_prodline = pcre_compile(r'\(product ((?:0|[1-9]\d*)\.(?:0|[1-9]\d*)(?:\.(?:0|[1-9]\d*)))?\)', 0)!
+const re_prodline = pcre_compile(r'\(product ((?:0|[1-9]\d*)\.(?:0|[1-9]\d*)(?:\.(?:0|[1-9]\d*))?)\)', 0)!
 
 fn create_version(version string, commit bool, tag bool, opts &Opts) !(string, string, string) {
 	vlang, node, rust, _, vmod_dir := find_package_file(opts)
