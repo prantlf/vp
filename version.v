@@ -42,6 +42,9 @@ fn create_version(version string, commit bool, tag bool, opts &Opts) !(string, s
 		if opts.bump_major_0 {
 			extra_args += ' --bump-major-0'
 		}
+		if opts.bump_product {
+			extra_args += ' --bump-product'
+		}
 		if opts.nc_args.len > 0 {
 			extra_args += ' ${opts.nc_args}'
 		}

@@ -53,6 +53,7 @@ Options for version, publish and release:
   --pre-release       publish a pre-release, not a stable release
   --pre-id <id>       first pre-release identifier (default: "next")
   -0|--bump-major-0   bump the major version also if it is 0
+  -u|--bump-product   bump the product version using pattern YY.Q.NNN
   -t|--tag-prefix <prefix> expect git tags prefixed (default: "v")
   -a|--assets <file>  files to upload as extra assets to the github release
   -b|--bump-files <file> extra files in which to bump the version
@@ -92,6 +93,7 @@ struct Opts {
 	npm_auth        bool = true
 	nc_args         string @[json: 'nc-args']
 	bump_major_0    bool   @[json: 'bump-major-0']
+	bump_product    bool   @[json: 'bump-product']
 	pre_release     bool   @[json: 'pre-release']
 	pre_id          string = 'next' @[json: 'pre-id']
 	tag_prefix      string = 'v' @[json: 'tag-prefix']

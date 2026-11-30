@@ -63,6 +63,7 @@ Helps with development, installation and maintenance of VPM, NPM and Cargo packa
       --pre-release       publish a pre-release, not a stable release
       --pre-id <id>       first pre-release identifier (default: "next")
       -0|--bump-major-0   bump the major version also if it is 0
+      -u|--bump-product   bump the product version using pattern YY.Q.NNN
       -t|--tag-prefix <prefix> expect git tags prefixed (default: "v")
       -a|--assets <file>  files to upload as extra assets to the github release
       -b|--bump-files <file> extra files in which to bump the version
