@@ -1,5 +1,19 @@
 # Changes
 
+## [0.20.0](https://github.com/prantlf/vp/compare/v0.19.0...v0.20.0) (2026-12-16)
+
+### Features
+
+* Support product version like 26.1.0 ([59cdf6e](https://github.com/prantlf/vp/commit/59cdf6e6738e45c1974894d44f987e9c7c248d00))
+* Pass --bump-product down to newchanges ([19296eb](https://github.com/prantlf/vp/commit/19296eb5eb3fb8beb39b4381b079f39de8d33cc9))
+* Support YY.Q format of product version too ([614b421](https://github.com/prantlf/vp/commit/614b4210a1a947d369a276af248eafd357f6b03b))
+* Do not add git tag with product version ([90d44c1](https://github.com/prantlf/vp/commit/90d44c1131e41a536f672fc5bd3c317a056dbe4a))
+* Add argument to set package name for default assets ([76e61b4](https://github.com/prantlf/vp/commit/76e61b4209328d5556277b6f17296cdaf33022cd))
+
+### Bug Fixes
+
+* Fix recognition of YY.Q product version ([ffead99](https://github.com/prantlf/vp/commit/ffead99feecc7a97932069f624e8c66cc92780f8))
+
 ## [0.19.0](https://github.com/prantlf/vp/compare/v0.18.0...v0.19.0) (2026-07-23)
 
 ### Features
