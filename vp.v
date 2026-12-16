@@ -55,6 +55,7 @@ Options for version, publish and release:
   -0|--bump-major-0   bump the major version also if it is 0
   -u|--bump-product   bump the product version using pattern YY.Q.NNN
   -t|--tag-prefix <prefix> expect git tags prefixed (default: "v")
+  -n|--name <name>    override the package name from the project manifest
   -a|--assets <file>  files to upload as extra assets to the github release
   -b|--bump-files <file> extra files in which to bump the version
   -y|--yes            answer the push and release confirmations with "yes"
@@ -97,6 +98,7 @@ struct Opts {
 	pre_release     bool   @[json: 'pre-release']
 	pre_id          string = 'next' @[json: 'pre-id']
 	tag_prefix      string = 'v' @[json: 'tag-prefix']
+	name            string
 	assets          []string
 	bump_files      []string @[json: 'bump-files'; split]
 	yes             bool

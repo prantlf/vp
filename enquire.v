@@ -191,6 +191,10 @@ fn get_current_version(vmod_dir string) !(string, string) {
 }
 
 fn get_name(opts &Opts) !string {
+	if opts.name != '' {
+		return opts.name
+	}
+
 	vlang, node, rust, _, vmod_dir := find_package_file(opts)
 	if vmod_dir == '' {
 		return error('neither v.mod nor package.json nor Cargo.toml nor go.mod was found')

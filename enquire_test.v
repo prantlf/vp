@@ -30,6 +30,11 @@ fn test_get_current_version_cargo() {
 	assert prod == ''
 }
 
+fn test_get_name_opts() {
+	name := get_name(Opts{ name: 'vpalt'})!
+	assert name == 'vpalt'
+}
+
 fn test_get_name_manifest() {
 	name := get_name(Opts{})!
 	assert name == 'vp'
