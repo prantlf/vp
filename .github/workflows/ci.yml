@@ -20,6 +20,8 @@ jobs:
     steps:
     - uses: actions/checkout@v7
     - uses: prantlf/setup-v-action@v4
+      with:
+        version: 0.5.2
     - uses: prantlf/bump-version-action@v3
       id: bump
       with:
@@ -39,6 +41,8 @@ jobs:
     steps:
     - uses: actions/checkout@v7
     - uses: prantlf/setup-v-action@v4
+      with:
+        version: 0.5.2
     - uses: prantlf/unshelve-changes-action@v3
       if: ${{ needs.linux.outputs.changed == 'true' }}
       with:
@@ -62,6 +66,8 @@ jobs:
   #   steps:
   #   - uses: actions/checkout@v7
   #   - uses: prantlf/setup-v-action@v4
+  #     with:
+  #       version: 0.5.2
   #   - uses: prantlf/unshelve-changes-action@v3
   #     if: ${{ needs.linux.outputs.changed == 'true' }}
   #     with:
@@ -84,6 +90,8 @@ jobs:
     steps:
     - uses: actions/checkout@v7
     - uses: prantlf/setup-v-action@v4
+      with:
+        version: 0.5.2
     - uses: prantlf/unshelve-changes-action@v3
       if: ${{ needs.linux.outputs.changed == 'true' }}
       with:
@@ -103,6 +111,8 @@ jobs:
     steps:
     - uses: actions/checkout@v7
     - uses: prantlf/setup-v-action@v4
+      with:
+        version: 0.5.2
     - uses: prantlf/unshelve-changes-action@v3
       if: ${{ needs.linux.outputs.changed == 'true' }}
       with:
@@ -122,6 +132,8 @@ jobs:
     steps:
     - uses: actions/checkout@v7
     - uses: prantlf/setup-v-action@v4
+      with:
+        version: 0.5.2
     - uses: prantlf/unshelve-changes-action@v3
       if: ${{ needs.linux.outputs.changed == 'true' }}
       with:
@@ -141,6 +153,8 @@ jobs:
   #   steps:
   #   - uses: actions/checkout@v7
   #   - uses: prantlf/setup-v-action@v4
+  #     with:
+  #       version: 0.5.2
   #   - if: ${{ needs.linux.outputs.changed == 'true' }}
   #     uses: prantlf/unshelve-changes-action@v3
   #     with:
